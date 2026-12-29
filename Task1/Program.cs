@@ -20,6 +20,14 @@ namespace Tassk1_1
             // y = (a * |x| + (4/3)*b) / (c * x^2 + sqrt(x^4 + 1))
             double numerator = a * Math.Abs(x) + (4.0 / 3.0) * b;
             double denominator = c * Math.Pow(x, 2) + Math.Sqrt(Math.Pow(x, 4) + 1);
+
+            // Проверка деления на ноль
+            if (denominator == 0)
+            {
+                Console.WriteLine("Ошибка: деление на ноль. Знаменатель равен 0.");
+                return;
+            }
+
             double y = numerator / denominator;
 
             // Выводим результат
@@ -30,22 +38,12 @@ namespace Tassk1_1
         /// Считывает число с клавиатуры.
         /// </summary>
         /// <param name="message"> Надпись для пользователя. </param>
-        /// <returns> Число.</returns>
+        /// <returns> Число. </returns>
         private static double GetNumber(string message)
         {
             Console.Write(message);
             string input = Console.ReadLine();
-            // Используем TryParse для безопасности (если введут не число, программа не упадет)
-            // Но если вам нужно строго как в оригинале, можно оставить double.Parse(input)
-            if (double.TryParse(input, out double result))
-            {
-                return result;
-            }
-            else
-            {
-                Console.WriteLine("Ошибка: введено не число. Будет использован 0.");
-                return 0;
-            }
+            return double.Parse(input);
         }
     }
 }
